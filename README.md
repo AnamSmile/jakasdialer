@@ -3,6 +3,7 @@
 Python/Tkinter desktop dialer UI with:
 
 - Connect and Disconnect buttons
+- Username and password input fields
 - Connection status with successful and unsuccessful code output
 - Wi-Fi status
 - Net speed status

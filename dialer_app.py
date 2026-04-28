@@ -25,6 +25,8 @@ class DialerApp:
         self.wifi_status = tk.StringVar(value="Unknown")
         self.speed_status = tk.StringVar(value="Measuring...")
         self.offline_status = tk.StringVar(value="Yes")
+        self.username = tk.StringVar()
+        self.password = tk.StringVar()
 
         self.connect_btn: ttk.Button
         self.disconnect_btn: ttk.Button
@@ -45,6 +47,19 @@ class DialerApp:
 
         actions = ttk.Frame(self.root)
         actions.pack(pady=(0, 12))
+
+        creds = ttk.LabelFrame(self.root, text="Credentials")
+        creds.pack(fill="x", padx=18, pady=(0, 10))
+
+        username_label = ttk.Label(creds, text="Username:")
+        username_label.grid(row=0, column=0, sticky="w", padx=12, pady=(10, 6))
+        username_entry = ttk.Entry(creds, textvariable=self.username, width=34)
+        username_entry.grid(row=0, column=1, sticky="w", padx=8, pady=(10, 6))
+
+        password_label = ttk.Label(creds, text="Password:")
+        password_label.grid(row=1, column=0, sticky="w", padx=12, pady=(0, 10))
+        password_entry = ttk.Entry(creds, textvariable=self.password, show="*", width=34)
+        password_entry.grid(row=1, column=1, sticky="w", padx=8, pady=(0, 10))
 
         self.connect_btn = ttk.Button(actions, text="Connect", command=self.connect)
         self.connect_btn.grid(row=0, column=0, padx=8)
@@ -74,6 +89,14 @@ class DialerApp:
 
     def connect(self) -> None:
         if self.busy:
+            return
+
+        if not self.username.get().strip() or not self.password.get():
+            self.connected = False
+            self.connection_status.set("Connection Failed")
+            self.connection_code.set("Unsuccessful code: AUTH_MISSING")
+            self.offline_status.set("Yes")
+            self._set_buttons_state()
             return
 
         self.busy = True
